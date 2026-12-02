@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="selection:bg-accent/30 selection:text-accent">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lakpriya Karunanayaka | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: "oklch(85% 0.16 95)",
+                        bg: "oklch(10% 0.01 250)",
+                        surface: "oklch(15% 0.02 250)",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            --scroll-pos: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .kinetic-title {
+            letter-spacing: -0.06em;
+            line-height: 0.82;
+            background: linear-gradient(
+                to right,
+                oklch(100% 0 0) 20%,
+                oklch(85% 0.16 95) 40%,
+                oklch(85% 0.16 95) 60%,
+                oklch(100% 0 0) 80%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            text-fill-color: transparent;
+            animation: heroRevealAnim 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards, textShimmer 8s linear infinite;
+        }
+
+        @keyframes heroRevealAnim {
+            from { opacity: 0; transform: translateY(60px) scale(0.85); filter: blur(30px); letter-spacing: -0.15em; }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); letter-spacing: -0.06em; }
+        }
+
+        @keyframes textShimmer {
+            to { background-position: 200% center; }
+        }
+
+        .video-portal {
+            mask-image: radial-gradient(
+                circle at var(--mouse-x) var(--mouse-y),
+                black 30%,
+                transparent 75%
+            );
+            -webkit-mask-image: radial-gradient(
+                circle at var(--mouse-x) var(--mouse-y),
+                black 30%,
+                transparent 75%
+            );
+            transition: mask-image 0.2s ease-out;
+            filter: saturate(1.2) contrast(1.1);
+        }
+
+        .glass-layer-1 { backdrop-filter: blur(10px); background: oklch(100% 0 0 / 0.03); }
+        .glass-layer-2 { backdrop-filter: blur(40px) saturate(180%); background: oklch(100% 0 0 / 0.05); }
+
+        .btn-mercury {
+            position: relative;
+            background: oklch(20% 0.01 250);
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-mercury::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at var(--mouse-x) var(--mouse-y),
+                oklch(85% 0.16 95 / 0.4),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .btn-mercury:hover::before { opacity: 1; }
+        .btn-mercury:hover { transform: translateY(-2px); border-color: oklch(85% 0.16 95 / 0.5); }
+
+        .bento-card {
+            background: linear-gradient(135deg, oklch(20% 0.02 250), oklch(15% 0.01 250));
+            border: 1px solid oklch(100% 0 0 / 0.08);
+            position: relative;
+        }
+
+        .bento-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: radial-gradient(
+                600px circle at var(--mouse-x) var(--mouse-y),
+                oklch(85% 0.16 95 / 0.25),
+                transparent 40%
+            );
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .bento-card:hover::after { opacity: 1; }
+
+        .scroll-reveal {
+            view-timeline-name: --reveal;
+            view-timeline-axis: block;
+            animation-timeline: --reveal;
+            animation-name: revealAnim;
+            animation-range: entry 10% cover 30%;
+            animation-fill-mode: both;
+        }
+
+        @keyframes revealAnim {
+            from { opacity: 0; transform: translateY(100px) scale(0.95); filter: blur(20px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        .mask-edge-soften {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+
+        /* Premium footer hover effects */
+        footer a {
+            position: relative;
+            transition: color 0.4s ease, text-shadow 0.4s ease;
+        }
+
+        footer a:hover {
+            color: oklch(85% 0.16 95) !important;
+            text-shadow: 0 0 20px oklch(85% 0.16 95 / 0.3);
+        }
+
+        footer ul a {
+            display: inline-block;
+        }
+
+        footer ul a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(to right, oklch(85% 0.16 95), oklch(85% 0.16 95 / 0.3));
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        footer ul a:hover::after {
+            width: 100%;
+        }
+
+        footer .social-icon {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        footer .social-icon:hover {
+            border-color: oklch(85% 0.16 95) !important;
+            box-shadow: 0 0 20px oklch(85% 0.16 95 / 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav-overlay {
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .mobile-nav-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .mobile-nav-overlay:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-bg text-white antialiased">
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="fixed top-0 w-full z-[100] px-6 py-8 flex justify-between items-center mix-blend-difference">
+        <a href="#home" class="flex items-center gap-3">
+            <span class="text-sm font-bold tracking-[0.2em] uppercase">Lakpriya</span>
+        </a>
+        <div class="glass-layer-2 px-6 py-2 rounded-full border border-white/10 hidden md:flex items-center gap-8 text-[11px] font-bold tracking-widest uppercase">
+            <a href="#home" class="hover:text-accent transition-colors">Home</a>
+            <a href="#about" class="hover:text-accent transition-colors">About</a>
+            <a href="#education" class="hover:text-accent transition-colors">Education</a>
+            <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
+            <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+            <a href="#experience" class="hover:text-accent transition-colors">Experience</a>
+            <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+        </div>
+        <a href="./assets/documents/Lakpriya_Karunanayaka_CV.pdf" download class="btn-mercury px-6 py-2 rounded-full border border-white/10 text-[11px] font-bold tracking-widest uppercase hidden md:inline-flex">
+            Download CV
+        </a>
+        <button class="md:hidden p-2" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')">
+            <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl"></iconify-icon>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-nav" class="mobile-nav-overlay hidden fixed inset-0 z-[99] bg-bg/95 flex flex-col items-center justify-center gap-6 md:hidden" style="backdrop-filter: blur(40px);">
+        <button class="absolute top-8 right-6 p-2" onclick="document.getElementById('mobile-nav').classList.add('hidden')">
+            <iconify-icon icon="solar:close-circle-linear" class="text-3xl text-white/70 hover:text-accent transition-colors"></iconify-icon>
+        </button>
+        <a href="#home" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">Home</a>
+        <a href="#about" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">About</a>
+        <a href="#education" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">Education</a>
+        <a href="#skills" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">Skills</a>
+        <a href="#projects" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">Projects</a>
+        <a href="#experience" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">Experience</a>
+        <a href="#contact" onclick="document.getElementById('mobile-nav').classList.add('hidden')" class="text-lg font-bold tracking-widest uppercase hover:text-accent transition-colors">Contact</a>
+        <a href="./assets/documents/Kavishan_Wimalarathna_CV.pdf" download class="btn-mercury px-6 py-3 rounded-full border border-white/10 text-sm font-bold tracking-widest uppercase mt-4">Download CV</a>
+    </div>
+
+    <main>
+
+        <!-- ========== HOME SECTION ========== -->
+        <section id="home" class="relative h-screen w-full flex items-center justify-center overflow-hidden px-6">
+            <div class="absolute inset-0 z-0 video-portal opacity-50 scale-110">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                    <source src="./assets/video/video.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="relative z-10 text-center container max-w-5xl">
+                <br><br><span class="block text-accent text-sm font-mono tracking-[0.5em] uppercase mb-0 opacity-0 animate-[revealAnim_1s_ease_forwards]">ICT Undergraduate • Software Developer</span>
+                <h1 class="kinetic-title text-[clamp(2.5rem,7vw,6.5rem)] font-black">
+                    LAKPRIYA<br/>KARUNANAYAKA
+                </h1>
+                
+                <div class="mt-12 flex flex-col glass-layer-2 rounded-[3rem] border border-white/5 scroll-reveal mx-auto w-fit backdrop-blur-3xl bg-white/5 overflow-hidden shadow-2xl">
+                    
+                    <!-- Top section: Bio & Button -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 p-10 md:p-12">
+                        <p class="text-white/40 text-left max-w-sm leading-relaxed text-sm">
+                            Passionate ICT undergraduate at the <span class="text-white">University of Vavuniya</span>, building practical solutions through clean code and modern web technologies.
+                        </p>
+                        <div class="h-px w-24 bg-white/10 hidden md:block"></div>
+                        <a href="#projects" class="group flex items-center gap-4 text-accent shrink-0">
+                            <span class="text-xs font-bold tracking-widest uppercase">Explore My Work</span>
+                            <iconify-icon icon="solar:alt-arrow-right-linear" class="group-hover:translate-x-2 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+                    
+                    <!-- Divider line -->
+                    <div class="w-full h-px bg-white/5 hidden md:block"></div>
+                    
+                    <!-- Bottom section: Status bar -->
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-16 px-10 md:px-16 py-8 bg-black/20 text-left">
+                        <div>
+                            <p class="text-white/30 text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Now</p>
+                            <p class="text-white/90 text-sm md:text-base font-medium">Freelance Full-Stack SE</p>
+                        </div>
+                        <div class="w-px h-8 bg-white/10 hidden md:block"></div>
+                        <div>
+                            <p class="text-white/30 text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Focus</p>
+                            <p class="text-white/90 text-sm md:text-base font-medium">Full-stack Website</p>
+                        </div>
+                        <div class="w-px h-8 bg-white/10 hidden md:block"></div>
+                        <div>
+                            <p class="text-white/30 text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Based</p>
+                            <p class="text-white/90 text-sm md:text-base font-medium">Colombo, Sri Lanka (UTC+5:30)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 inset-x-0 h-64 bg-gradient-to-t from-bg to-transparent pointer-events-none"></div>
+        </section>
+
+        <!-- ========== ABOUT ME SECTION ========== -->
+        <section id="about" class="py-28 px-6 container mx-auto max-w-7xl">
+            <div class="text-center mb-14 scroll-reveal">
+                <span class="text-accent text-sm font-mono tracking-[0.5em] uppercase">Who I Am</span>
+                <h2 class="text-5xl md:text-6xl font-bold tracking-tighter mt-4">About Me</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+                <!-- Profile Image + Quote Card -->
+             <div class="md:col-span-12 bento-card rounded-[2.5rem] overflow-hidden scroll-reveal relative">
+    <div class="flex flex-col md:flex-row-reverse h-full">
+
+        <!-- Profile Image: Right side on desktop -->
+        <div class="relative w-full md:w-[30%] overflow-hidden">
+            <img
+                src="./assets/images/profile.jpeg"
+                alt="Lakpriya Karunanayaka"
+                class="w-full h-full min-h-[420px] object-cover object-top"
+            />
+              <!-- Extra soft dark fade -->
+    <div class="absolute inset-0
+                bg-gradient-to-r
+                from-[#0B1017]
+                via-[#0B1017]/40
+                via-transparent
+                to-transparent">
+    </div>
+
+        </div>
+
+        <!-- Text: Left side on desktop -->
+        <div class="flex-1 p-10 md:p-12 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-5">
+                <div class="w-2 h-2 bg-accent rounded-full"></div>
+                <span class="text-accent text-xs font-mono tracking-[0.3em] uppercase">
+                    My Philosophy
+                </span>
+            </div>
+
+            <p class="text-xl md:text-2xl font-light leading-relaxed text-white/70 italic mb-8">
+                “Building Intelligent Software Beyond Ordinary.”<br>
+                Turning ideas into meaningful, intelligent digital experiences.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                    <iconify-icon
+                        icon="solar:user-bold-duotone"
+                        class="text-lg text-accent">
+                    </iconify-icon>
+                </div>
+
+                <div>
+                    <p class="text-sm font-bold">Lakpriya Karunanayaka</p>
+                    <p class="text-xs text-white/40">
+                    
+                        BICT Undergraduate — University of Vavuniya
+                    </p>
+                    <p class="text-xs text-white/45"style="font-size: 13px;">
+                        Bsc Computing - Wrexham University(UK)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+                
+                <div class="md:col-span-6 bento-card rounded-[2.5rem] p-10 flex flex-col justify-center overflow-hidden group scroll-reveal">
+                    <iconify-icon icon="solar:document-text-bold-duotone" class="text-3xl mb-5 text-accent"></iconify-icon>
+                    <h3 class="text-2xl font-bold mb-3 tracking-tighter">Professional Summary</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">A motivated and detail-oriented ICT undergraduate with a strong foundation in software development, web technologies, and system design. Dedicated to transforming theoretical knowledge into practical, real-world solutions that make a difference.</p>
+                </div>
+
+                <div class="md:col-span-3 bento-card rounded-[2.5rem] p-10 flex flex-col justify-center scroll-reveal" style="animation-delay: 0.1s;">
+                    <iconify-icon icon="solar:target-bold-duotone" class="text-3xl mb-5 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-2 tracking-tighter">Career Objective</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">To secure a challenging role in software development where I can leverage my technical skills and contribute to innovative projects.</p>
+                </div>
+
+                <div class="md:col-span-3 bento-card rounded-[2.5rem] p-10 flex flex-col justify-center scroll-reveal" style="animation-delay: 0.2s;">
+                    <iconify-icon icon="solar:heart-bold-duotone" class="text-3xl mb-5 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-2 tracking-tighter">Interests</h3>
+                    <p class="text-white/50 text-sm leading-relaxed">Web Development, Mobile Apps, UI/UX Design, Cloud Computing, Open-Source, and Emerging Technologies.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== EDUCATION SECTION ========== -->
+
+         <!-- ========== University of vavuniya ========== -->
+        <section id="education" class="py-32 px-6 container mx-auto max-w-7xl">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-accent text-sm font-mono tracking-[0.5em] uppercase">Academic Background</span>
+                <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mt-4">Education</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+                <div
+    class="md:col-span-8 bento-card rounded-[2.5rem] p-12 flex flex-col justify-end overflow-hidden scroll-reveal relative bg-cover bg-center"
+    style="
+        background-image:
+            linear-gradient(
+                rgba(5, 5, 5, 0.45),
+                rgba(5, 5, 5, 0.45)
+            ),
+            url('./assets/images/University_of_vavuniya.jpg');
+    "
+    <div
+    class="md:col-span-8 bento-card rounded-[2.5rem] p-12 flex flex-col justify-end overflow-hidden scroll-reveal relative bg-cover bg-center"
+    style="
+        background-image:
+            linear-gradient(
+                rgba(5, 5, 5, 0.45),
+                rgba(5, 5, 5, 0.45)
+            ),
+            url('./assets/images/university.jpg');
+    "
+    
+>   
+    <!-- Academic icon -->
+    <div class="absolute top-0 right-0 p-8 z-10">
+        <iconify-icon
+            icon="solar:square-academic-cap-bold-duotone"
+            class="text-6xl text-accent/30">
+        </iconify-icon>
+    </div>
+
+    <!-- Optional soft dark overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        <h3 class="text-3xl font-bold mb-2 tracking-tighter text-white">
+            BICT Information and Communication Technology
+        </h3>
+
+        <p class="text-white/70 text-lg mb-2">
+            University of Vavuniya — Faculty of Technological Studies
+        </p>
+
+        <p class="text-accent text-sm font-mono">
+            Expected Graduation: 2028
+        </p>
+    </div>
+</div>
+
+                <div class="md:col-span-4 bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <iconify-icon icon="solar:notebook-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-4 tracking-tighter">Relevant Coursework</h3>
+                    <ul class="space-y-2 text-sm text-white/50">
+                        <li>Fundamentals of Computer Programming</li>
+                        <li>Mathematics for Technology</li>
+                        <li>Fundamentals of Web Technologies</li>
+                        <li>Web Application Development</li>
+                        <li>Data Structures &amp; Algorithms</li>
+                        <li>Discrete Structures</li>
+                        <li>Computational Engineering Drawing</li>
+                        <li>Object Oriented Programming</li>
+                        <li>Electronics and Digital Circuit Designs</li>
+                        <li>Operating Systems</li>
+                        <li>Statistics for Technology</li>
+                        <li>Multimedia Design and Technologies</li>
+                        <li>Advanced Computer Programming</li>
+                    </ul>
+                </div>
+            
+                 <!-- ========== Wrexham university ========== -->
+                <div
+    class="md:col-span-8 bento-card rounded-[2.5rem] p-12 flex flex-col justify-end overflow-hidden scroll-reveal relative bg-cover bg-center"
+    style="
+        background-image:
+            linear-gradient(
+                rgba(5, 5, 5, 0.45),
+                rgba(5, 5, 5, 0.45)
+            ),
+            url('./assets/images/wrxham.jpg');
+    "
+>
+    <!-- Academic icon -->
+    <div class="absolute top-0 right-0 p-8 z-10">
+        <iconify-icon
+            icon="solar:square-academic-cap-bold-duotone"
+            class="text-6xl text-accent/30">
+        </iconify-icon>
+    </div>
+
+    <!-- Optional soft dark overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        <h3 class="text-3xl font-bold mb-2 tracking-tighter text-white">
+            BSc Computing
+        </h3>
+
+        <p class="text-white/70 text-lg mb-2">
+            Wrexham university(UK)
+        </p>
+
+        <p class="text-accent text-sm font-mono">
+            Expected Graduation: 2027
+        </p>
+    </div>
+</div>
+<div class="md:col-span-4 bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <iconify-icon icon="solar:notebook-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-4 tracking-tighter">Relevant Coursework</h3>
+                    <ul class="space-y-2 text-sm text-white/50">
+                        <li>COM644 – IT Project Management</li>
+                        <li>COM640 – Advanced Mobile Development</li>
+                        <li>COM641 – Distributed Data and Data Analytics</li>
+                        <li>COM643 – Future Technologies</li>
+                        <li>COM646 – Project</li>
+                        
+                    </ul>
+                </div>
+<!-- ========== SLIIT ========== -->
+<div
+    class="md:col-span-8 bento-card rounded-[2.5rem] p-12 flex flex-col justify-end overflow-hidden scroll-reveal relative bg-cover bg-center"
+    style="
+        background-image:
+            linear-gradient(
+                rgba(5, 5, 5, 0.45),
+                rgba(5, 5, 5, 0.45)
+            ),
+            url('./assets/images/SLIIT.jpg');
+    "
+>
+    <!-- Academic icon -->
+    <div class="absolute top-0 right-0 p-8 z-10">
+        <iconify-icon
+            icon="solar:square-academic-cap-bold-duotone"
+            class="text-6xl text-accent/30">
+        </iconify-icon>
+    </div>
+
+    <!-- Optional soft dark overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        <h3 class="text-3xl font-bold mb-2 tracking-tighter text-white">
+            certificate-level  AI/ML
+        </h3>
+
+        <p class="text-white/70 text-lg mb-2">
+           Sri Lanka Institute of Information Technology (SLIIT)— Faculty of Technological Studies
+        </p>
+
+        <p class="text-accent text-sm font-mono">
+            Expected Graduation: 2024
+        </p>
+    </div>
+</div>
+<div class="md:col-span-4 bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <iconify-icon icon="solar:notebook-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-4 tracking-tighter">Relevant Coursework</h3>
+                    <ul class="space-y-2 text-sm text-white/50">
+                        <li>Artificial Intelligence</li>
+                        <li>Machine Learning    </li>
+                        <li>Deep Learning</li>
+                        <li>Natural Language Processing (NLP)</li>
+                        <li>Data Science & Data Analytics</li>
+                        <li>Neural Networks</li>
+                        <li>Computer Vision</li>
+                        <li>Python for AI / Machine Learning</li>
+                        <li>Edge AI</li>
+                        <li>Responsible AI & AI Ethics</li>
+                    </ul>
+                </div>
+
+    <!-- ========== Londontec ========== -->
+<div
+    class="md:col-span-8 bento-card rounded-[2.5rem] p-12 flex flex-col justify-end overflow-hidden scroll-reveal relative bg-cover bg-center"
+    style="
+        background-image:
+            linear-gradient(
+                rgba(5, 5, 5, 0.45),
+                rgba(5, 5, 5, 0.45)
+            ),
+            url('./assets/images/Londontec.png');
+    "
+>
+    <!-- Academic icon -->
+    <div class="absolute top-0 right-0 p-8 z-10">
+        <iconify-icon
+            icon="solar:square-academic-cap-bold-duotone"
+            class="text-6xl text-accent/30">
+        </iconify-icon>
+    </div>
+
+    <!-- Optional soft dark overlay -->
+    <div class="absolute inset-0 bg-black/10"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        <h3 class="text-3xl font-bold mb-2 tracking-tighter text-white">
+            HND in Cyber Security
+        </h3>
+
+        <p class="text-white/70 text-lg mb-2">
+           Londontec City Campus
+        </p>
+
+        <p class="text-accent text-sm font-mono">
+            Expected Graduation: 2024
+        </p>
+    </div>
+</div>
+<div class="md:col-span-4 bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <iconify-icon icon="solar:notebook-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-4 tracking-tighter">Relevant Coursework</h3>
+                    <ul class="space-y-2 text-sm text-white/50">
+                        <li>Programming</li>
+                        <li>Networking </li>
+                        <li>Professional Practice</li>
+                        <li>Database Design and Development</li>
+                        <li>Security</li>
+                        <li>Business Process Support</li>
+                        <li>Cyber Security</li>
+                        <li>Information Systems Management</li>
+                        <li>Forensics</li>
+                        <li>Internet of Things</li>
+                        <li>Applied Cryptography in the Cloud</li>
+                        <li>Managing a Successful Computing Project</li>
+                        <li>Research Project</li>
+                        <li>Fundamentals of Artificial Intelligence</li>
+                        <li>Emerging Technologies</li>
+                    </ul>
+                </div>
+    
+   
+>
+
+                <div class="md:col-span-12 bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.2s;">
+                    <iconify-icon icon="solar:medal-ribbon-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-xl font-bold mb-4 tracking-tighter">Academic Highlights</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>Multidisciplinary Computing Education
+Studying</b><br> BSc Computing at Wrexham University, with additional academic training in Cyber Security and Artificial Intelligence / Machine Learning.</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>AI-Powered Research Platform</b><br>
+Designed and developed an Intelligent Research Assistance Platform for Higher Education Students, focusing on research organization, document management, citations, deadlines, supervisor feedback, and intelligent assistance.</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>Cybersecurity & Digital Forensics</b><br>
+Gained practical academic exposure to Cyber Security, Networking, Digital Forensics, Applied Cryptography, Web Security, and Incident Investigation, including controlled security-learning activities.</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>AI & Machine Learning Studies</b><br>Developed knowledge in Artificial Intelligence, Machine Learning, Deep Learning, Data Analytics, Neural Networks, NLP, and responsible use of AI through academic and certificate-level studies.</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>Software Development Projects</b><br>Completed academic programming and software development work using Python, Java, C#, database technologies, and web development concepts, applying problem-solving and object-oriented programming principles.</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>Emerging Technology Research</b><br>Completed academic research and presentation work on emerging technologies, including technical, ethical, social, environmental, and legal considerations with formal academic referencing.</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm text-white/70"><b>Hardware & Networking Exposure</b><br>Worked with Arduino, computer networking, IoT-related concepts, and database systems, building experience across both software and computing infrastructure.</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== SKILLS SECTION ========== -->
+        <section id="skills" class="py-32 px-6 container mx-auto max-w-7xl">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-accent text-sm font-mono tracking-[0.5em] uppercase">What I Bring</span>
+                <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mt-4">Skills</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal">
+                    <iconify-icon icon="solar:code-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-2xl font-bold mb-6 tracking-tighter">Technical Skills</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Programming Languages: Python, Java, C#, JavaScript</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Web Development: HTML, CSS, Tailwind CSS, Responsive Web Design</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Database: MySQL, Database Design & SQL</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">AI & Machine Learning: Machine Learning Fundamentals, Deep Learning Basics, Data Analysis</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Cybersecurity: Networking, Cyber Security Fundamentals, Digital Forensics, Applied Cryptography</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Tools & Technologies: Git, GitHub, XAMPP, Arduino, VS Code</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Design: Adobe Illustrator, UI/UX Fundamentals</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Other: IoT Fundamentals, Cloud Computing Basics</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Figma</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">VS Code</span>
+                    </div>
+                </div>
+
+                <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <iconify-icon icon="solar:users-group-rounded-bold-duotone" class="text-3xl mb-6 text-accent"></iconify-icon>
+                    <h3 class="text-2xl font-bold mb-6 tracking-tighter">Soft Skills</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Team Collaboration</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Problem Solving</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Effective Communication</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Time Management</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Adaptability</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Critical Thinking</span>
+                        <span class="glass-layer-2 px-4 py-2 rounded-full border border-white/10 text-sm">Leadership</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== PROJECTS SECTION ========== -->
+        <section id="projects" class="py-32 px-6 container mx-auto max-w-7xl">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-accent text-sm font-mono tracking-[0.5em] uppercase">My Work</span>
+                <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mt-4">Projects</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-6">
+
+                <!-- Project 1 -->
+                <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <span class="text-accent text-xs font-mono tracking-widest uppercase">Project 01</span>
+                            <h3 class="text-3xl font-bold mb-4 tracking-tighter mt-2">ResearchFlow-AI</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Problem</h4>
+                                    <p class="text-white/50 text-sm">Higher education students often manage their research using multiple disconnected tools for documents, citations, notes, deadlines, progress tracking, and supervisor feedback. This fragmented workflow makes it difficult to stay organized, track research progress, manage academic resources efficiently, and meet important deadlines.
+
+I built ResearchFlow to bring these essential research activities into one centralized platform, while using AI as a supporting assistant to help students understand, organize, and work with their research more efficiently.
+</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">My Contribution</h4>
+                                    <p class="text-white/50 text-sm">Sole Designer & Developer — responsible for requirements analysis, UI/UX design, front-end development, system architecture, AI-assistant workflow, testing, and documentation.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Tools &amp; Technologies</h4>
+                                    <div class="flex flex-wrap gap-2 mt-1">
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">React</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">CSS3</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">JavaScript</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">PHP</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Vite</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">HTML5</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">React Router</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Chart.js</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Framer Motion </span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Figma</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Git</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">GitHub</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">Live Demo</a>
+                                <a href="https://github.com/kanthalakpriya/ResearchFlow-AI" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">GitHub</a>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-80 h-48 glass-layer-1 border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center">
+                            <img src="./assets/images/ReserchForAI.png" alt="ReserchForAI" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <span class="text-accent text-xs font-mono tracking-widest uppercase">Project 02</span>
+                            <h3 class="text-3xl font-bold mb-4 tracking-tighter mt-2">Small-Liqueur-Site</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Problem</h4>
+                                    <p class="text-white/50 text-sm">Small liquor retailers or product showcases often need a simple way to present products, organize them by category, and give users a clear path to browse product details and make enquiries. I built this project as a lightweight catalog-style website that brings product categories, product information, user login, and customer order/contact functionality into one simple interface.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">My Contribution</h4>
+                                    <p class="text-white/50 text-sm">Designed and developed the overall website structure and visual interface.<br>
+                                                                    Created multiple pages including Home, Categories, All Products, Login, and Contact/Order pages.<br>
+                                                                    Organized products into clear categories for easier browsing.<br>
+                                                                    Built product cards with images, pricing, category details, and links to individual product pages.<br>
+                                                                    Developed the login form and customer order/contact form interfaces.<br>
+                                                                    Added basic JavaScript-based form interaction and validation.<br>
+                                                                    Styled the website with custom CSS, hover effects, layouts, and product presentation components.<br>
+                                                                    Managed the project source code and version control using GitHub.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Tools &amp; Technologies</h4>
+                                    <div class="flex flex-wrap gap-2 mt-1">
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">HTML/CSS</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">JavaScript</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Visual Studio Code</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Git</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">GitHub</span>
+                                        
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Chart.js</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">Live Demo</a>
+                                <a href="https://github.com/kanthalakpriya/Small-Liqueur-Site" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">GitHub</a>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-80 h-48 glass-layer-1 border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center">
+                            <img src="./assets/images/Liquor.png" alt="Liquor Web Site" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.2s;">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <span class="text-accent text-xs font-mono tracking-widest uppercase">Project 03</span>
+                            <h3 class="text-3xl font-bold mb-4 tracking-tighter mt-2">Aswanna Mobile Application</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Problem</h4>
+                                    <p class="text-white/50 text-sm">The Problem
+
+Farmers and agricultural sellers often face difficulties in reaching suitable buyers directly, while consumers and buyers may struggle to find fresh agricultural products, compare available options, and communicate their requirements efficiently.
+
+Aswanna was designed to bridge this gap by providing a digital marketplace where sellers can list agricultural products and buyers can discover products, submit purchase requests, receive offers, and manage transactions through a single mobile platform.
+</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">My Contribution</h4>
+                                    <p class="text-white/50 text-sm"><b> My Contribution</b><br><br>
+
+* Developed a cross-platform mobile marketplace for agricultural products.<br>
+* Designed and implemented user authentication, registration, email verification, and password recovery workflows.<br>
+* Developed product listing, product details, category browsing, search, and product management features.<br>
+* Implemented buyer request functionality that allows buyers to publish requirements and sellers to submit offers.<br>
+* Developed shopping cart and order-management interfaces.<br>
+* Implemented favourite products, product reviews, and rating functionality.<br>
+* Developed user profile, address management, and profile image management features.<br>
+* Integrated Firebase services for authentication, cloud database operations, and file/image storage.<br>
+* Implemented application navigation, reusable UI components, form validation, and responsive mobile interfaces.<br>
+* Integrated the project with payment-related functionality for the checkout workflow.
+</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Tools &amp; Technologies</h4>
+                                    <div class="flex flex-wrap gap-2 mt-1">
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Flutter</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Dart</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Firebase Core</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Firebase Authentication</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Cloud Firestore</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Firebase Storage</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Firebase Cloud Functions</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Flutter Material UI</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Flutter SVG</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Google Fonts</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">Live Demo</a>
+                                <a href="https://github.com/kanthalakpriya/aswanna_Mobile_application" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">GitHub</a>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-80 h-48 glass-layer-1 border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center">
+                            <img src="./assets/images/asswenna.png" alt="swanna_Mobile_application" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+             <!-- Project 4 -->
+                <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <span class="text-accent text-xs font-mono tracking-widest uppercase">Project 04</span>
+                            <h3 class="text-3xl font-bold mb-4 tracking-tighter mt-2">PearlGo</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Problem</h4>
+                                    <p class="text-white/50 text-sm">Small liquor retailers or product showcases often need a simple way to present products, organize them by category, and give users a clear path to browse product details and make enquiries. I built this project as a lightweight catalog-style website that brings product categories, product information, user login, and customer order/contact functionality into one simple interface.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">My Contribution</h4>
+                                    <p class="text-white/50 text-sm">Designed and developed the overall website structure and visual interface.<br>
+                                                                    Created multiple pages including Home, Categories, All Products, Login, and Contact/Order pages.<br>
+                                                                    Organized products into clear categories for easier browsing.<br>
+                                                                    Built product cards with images, pricing, category details, and links to individual product pages.<br>
+                                                                    Developed the login form and customer order/contact form interfaces.<br>
+                                                                    Added basic JavaScript-based form interaction and validation.<br>
+                                                                    Styled the website with custom CSS, hover effects, layouts, and product presentation components.<br>
+                                                                    Managed the project source code and version control using GitHub.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-accent/70 uppercase tracking-wider mb-1">Tools &amp; Technologies</h4>
+                                    <div class="flex flex-wrap gap-2 mt-1">
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">HTML/CSS</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">JavaScript</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Visual Studio Code</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Git</span>
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">GitHub</span>
+                                        
+                                        <span class="glass-layer-2 px-3 py-1 rounded-full border border-white/10 text-xs">Chart.js</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex gap-4">
+                                <a href="#" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">Live Demo</a>
+                                <a href="https://github.com/kanthalakpriya/Small-Liqueur-Site" class="btn-mercury px-5 py-2 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase">GitHub</a>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-80 h-48 glass-layer-1 border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center">
+                            <img src="./assets/images/Liquor.png" alt="Liquor Web Site" class="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- ========== EXPERIENCE & ACTIVITIES SECTION ========== -->
+        <section id="experience" class="py-64 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[40vh] bg-accent/5 -rotate-6 blur-[120px] pointer-events-none"></div>
+            
+            <div class="container mx-auto max-w-5xl px-6 text-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-16">QUALIFICATIONS & EXPERIENCE &amp;<br/><span class="text-accent/50">Activities</span></h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 text-left">
+
+                    <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal">
+                        <iconify-icon icon="solar:monitor-bold-duotone" class="text-3xl mb-4 text-accent"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-2 tracking-tighter">BICT (Hons) Undergraduate </h3>
+                        <p class="text-accent/60 text-xs font-mono mb-3">University of Vavuniya — Present</p>
+                        <p class="text-white/50 text-sm">Currently pursuing a Bachelor of Information and Communication Technology, building strong knowledge in software development, databases, networking, system analysis, and emerging technologies.</p>
+                    </div>
+
+                    <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.1s;">
+                        <iconify-icon icon="solar:cup-star-bold-duotone" class="text-3xl mb-4 text-accent"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-2 tracking-tighter">BSc (Hons) Computing</h3>
+                        <p class="text-accent/60 text-xs font-mono mb-3">Wrexham University (UK) — Completed</p>
+                        <p class="text-white/50 text-sm">Developing practical and theoretical knowledge in computing, software engineering, web technologies, system design, and modern application development.</p>
+                    </div>
+
+                    <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.2s;">
+                        <iconify-icon icon="solar:flag-bold-duotone" class="text-3xl mb-4 text-accent"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-2 tracking-tighter">Higher National Diploma in AI & Machine Learning</h3>
+                        <p class="text-accent/60 text-xs font-mono mb-3">SLIIT — Completed</p>
+                        <p class="text-white/50 text-sm">Gained foundational and practical knowledge in Artificial Intelligence, Machine Learning, data-driven problem solving, and intelligent system development.</p>
+                    </div>
+
+                    <div class="bento-card rounded-[2.5rem] p-12 scroll-reveal" style="animation-delay: 0.3s;">
+                        <iconify-icon icon="solar:hand-heart-bold-duotone" class="text-3xl mb-4 text-accent"></iconify-icon>
+                        <h3 class="text-xl font-bold mb-2 tracking-tighter">Higher National Diploma in Cyber Security</h3>
+                        <p class="text-accent/60 text-xs font-mono mb-3">Londontec City Campus — 2024</p>
+                        <p class="text-white/50 text-sm">Developed knowledge in cybersecurity fundamentals, network security, system protection, threat awareness, and secure computing practices.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CV SECTION ========== -->
+        <section id="cv" class="py-32 px-6 container mx-auto max-w-5xl">
+            <div class="text-center scroll-reveal">
+                <span class="text-accent text-sm font-mono tracking-[0.5em] uppercase">My Resume</span>
+                <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mt-4 mb-8">Curriculum Vitae</h2>
+                <p class="text-white/40 max-w-md mx-auto mb-12 text-sm leading-relaxed">View or download my updated professional CV in PDF format for a comprehensive overview of my qualifications, experience, and skills.</p>
+                <a href="./assets/documents/Lakpriya_Karunanayaka_CV.pdf" download class="btn-mercury px-8 py-4 rounded-full border border-white/10 text-sm font-bold tracking-widest uppercase inline-flex items-center gap-3">
+                    <iconify-icon icon="solar:document-text-bold-duotone" class="text-xl text-accent"></iconify-icon>
+                    Download CV
+                </a>
+            </div>
+            
+        </section>
+
+    </main>     
+
+    <!-- ========== CONTACT & LINKS (FOOTER) ========== -->
+    <footer id="contact" class="border-t border-white/5 bg-surface/30 pt-32 pb-16 px-6">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid md:grid-cols-4 gap-16 mb-32">
+                <div class="col-span-2">
+                    <h4 class="text-3xl font-bold tracking-tighter mb-8">Get in Touch</h4>
+                    <p class="text-white/40 max-w-xs mb-12">I am always open to discussing new opportunities, collaborations, or interesting projects. Feel free to reach out.</p>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/kanthalakpriya" target="_blank" class="social-icon w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:border-accent transition-colors cursor-pointer">
+                            <iconify-icon icon="mdi:github" class="text-xl"></iconify-icon>
+                        </a>
+                        <a href="https://www.linkedin.com/in/lakpriya-karunanayaka-504b24343" target="_blank" class="social-icon w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:border-accent transition-colors cursor-pointer">
+                            <iconify-icon icon="mdi:linkedin" class="text-xl"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold tracking-[0.3em] uppercase mb-8 text-accent">Quick Links</h5>
+                    <ul class="space-y-4 text-sm text-white/50">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Me</a></li>
+                        <li><a href="#projects" class="hover:text-white transition-colors">Projects</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold tracking-[0.3em] uppercase mb-8 text-accent">Contact</h5>
+                    <p class="text-sm text-white/50 mb-4">kanthalakpriya@gmail.com</p>
+                    <p class="text-sm text-white/50">linkedin.com/in/Lakpriya-Karunanayaka</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 text-[10px] text-white/40 font-bold tracking-[0.2em] uppercase">
+                <p>&copy; 2026 Lakpriya Karunanayaka. All Rights Reserved.</p>
+                <div class="flex gap-8 mt-4 md:mt-0">
+                    <a href="#home" class="hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+
+            const cards = document.querySelectorAll('.bento-card, .btn-mercury');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = ((e.clientX - rect.left) / rect.width) * 100;
+                const cardY = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${cardX}%`);
+                card.style.setProperty('--mouse-y', `${cardY}%`);
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            document.documentElement.style.setProperty('--scroll-pos', window.scrollY);
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
